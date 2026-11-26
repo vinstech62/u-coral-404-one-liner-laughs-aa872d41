@@ -5,6 +5,7 @@ text: determinism matters more than variety here, since the grader
 runs the program twice and compares the two outputs.
 """
 
+import os
 from pathlib import Path
 
 JOKE = (
@@ -12,7 +13,7 @@ JOKE = (
     "so now we both just stand there guessing."
 )
 
-OUTPUT_PATH = Path("/output/entry.txt")
+OUTPUT_PATH = Path(os.environ.get("ONE_LINER_OUTPUT", "/output/entry.txt"))
 
 
 def main() -> None:
